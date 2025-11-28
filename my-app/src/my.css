@@ -1,0 +1,130 @@
+/* 전체 페이지 배경에 화사한 그라데이션 적용 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0; /* 상하 여백 추가 */
+}
+
+/* 컨테이너가 떠있는 느낌 */
+.container {
+    max-width: 900px;
+}
+
+/* 공통 카드 스타일 (애니메이션 적용) */
+.custom-card {
+    border: none;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.95); /* 약간 투명하게 */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    animation: fadeInUp 0.6s ease-out forwards; /* 등장 애니메이션 */
+    transition: transform 0.3s ease;
+}
+
+/* 카드 헤더 그라데이션 */
+.card-header-custom {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    padding: 20px;
+    border-bottom: none;
+}
+
+/* 버튼 공통 스타일 */
+.btn-custom {
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Primary 버튼 (추가 등) */
+.btn-primary-custom {
+    background: linear-gradient(45deg, #11998e, #38ef7d);
+    color: white;
+}
+
+/* 테이블 스타일링 */
+.table-hover tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f8ff;
+    transform: scale(1.01);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    z-index: 10;
+    position: relative;
+}
+
+/* 뱃지 스타일 */
+.badge-custom {
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* 등장 애니메이션 정의 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 입력창 포커스 효과 */
+.form-control:focus, .form-select:focus {
+    border-color: #2575fc;
+    box-shadow: 0 0 0 0.25rem rgba(37, 117, 252, 0.25);
+}
+
+/* 모바일 반응형 (카드 뷰) */
+@media (max-width: 768px) {
+    .table thead { display: none; }
+    
+    .table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border-radius: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        background: white;
+        border: 1px solid #eee;
+    }
+    
+    .table tbody td {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 15px;
+        text-align: right;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .table tbody td:last-child { border-bottom: none; }
+    
+    .table tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #6c757d;
+        margin-right: 10px;
+    }
+
+    .table tbody td.actions {
+        justify-content: flex-end;
+        background-color: #f8f9fa;
+        border-radius: 0 0 15px 15px;
+    }
+    
+    .table tbody td.actions::before { display: none; }
+}
